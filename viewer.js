@@ -4,14 +4,14 @@ const $=s=>document.querySelector(s),box=$('#view'),msg=$('#vmsg'),rad=d=>d*Math
 // Joint origins in metres (from the drawings), axis 2 = z, 1 = y; limits in degrees
 const ARMS={
  'valente-5':{J:[[0,0,.14015,2],[0,0,0,1],[0,0,.43,1],[0,0,.3685,1],[0,.114,0,2],[0,0,.1135,1]],tubes:[[2,.14415,.0426,.1095,.3205],[3,.0005,.03215,.0785,.3085]],
-  caps:[[1,0,0,.0732],[2,0,.2174,0],[2,0,.2174,.43]],r:.0586,dims:[[0,140.15],[140.15,570.15],[570.15,938.65],[938.65,1052.15]],total:1052.15},
+  caps:[[1,0,0,.0732],[2,0,.2174,0],[2,0,.2174,.43],[3,0,-.0545,.3685,.0357,Math.PI],[4,0,.114,-.055,.0357,-Math.PI/2],[5,0,-.055,.1135,.0357,Math.PI]],r:.0586,dims:[[0,140.15],[140.15,570.15],[570.15,938.65],[938.65,1052.15]],total:1052.15},
  'valente-12':{J:[[0,0,.16265,2],[0,0,0,1],[0,0,.595,1],[0,0,.5715,1],[0,.1315,0,2],[0,0,.115,1]],tubes:[[2,.182,.0572,.1275,.4695],[3,.0165,.0456,.1,.511]],
-  caps:[[1,0,0,.0925],[2,0,.2745,0],[2,0,.2745,.595]],r:.0735,dims:[[0,162.65],[162.65,757.65],[757.65,1329.15],[1329.15,1444.15]],total:1444.15}};
+  caps:[[1,0,0,.0925],[2,0,.2745,0],[2,0,.2745,.595],[3,0,-.0395,.5715,.0406,Math.PI],[4,0,.1315,-.056,.0406,-Math.PI/2],[5,0,-.056,.115,.0406,Math.PI]],r:.0735,dims:[[0,162.65],[162.65,757.65],[757.65,1329.15],[1329.15,1444.15]],total:1444.15}};
 const LIM=[180,90,160,100,180,360],HOME=[-152,-30,98,22,-90,0];
 let T,ren,scene,cam,ctl,mats,cur,name='valente-12',q=[...HOME],dimOn=false,dirty=true,visible=true,spin=!matchMedia('(prefers-reduced-motion:reduce)').matches,tween=null;
 const built={};
 // three.js and the 12 kg model are shared with the mode demos (demos.js)
-let base;const lib=(...more)=>Promise.all([base??=Promise.all([script('vendor/three.min.js?v=2'),script('models/valente-12.js')]),...more.map(script)]).then(()=>T=window.THREE);
+let base;const lib=(...more)=>Promise.all([base??=Promise.all([script('vendor/three.min.js?v=5'),script('models/valente-12.js')]),...more.map(script)]).then(()=>T=window.THREE);
 const script=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error(src));document.head.append(s)});
 
 function materials(){
@@ -38,7 +38,7 @@ function build(id,mats){
   const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(v,3));g.setAttribute('normal',new T.BufferAttribute(n,3,true));
   g.setIndex(new T.BufferAttribute(p.nv>65535?new Uint32Array(bin,p.off[2],p.ni):new Uint16Array(bin,p.off[2],p.ni),1));put(p.link,g,mats[p.mat])}
  for(const [i,y,r,a,b] of A.tubes){const g=new T.CylinderGeometry(r,r,b-a,128,1,true),uv=g.attributes.uv;for(let k=0;k<uv.count;k++)uv.setXY(k,uv.getX(k)*8,uv.getY(k)*(b-a)*8/(2*Math.PI*r));const o=put(i,g,mats.carbon);o.rotation.x=Math.PI/2;o.position.set(0,y,(a+b)/2)}
- for(const [i,x,y,z] of A.caps){const g=new T.Group(),d=new T.Mesh(new T.CylinderGeometry(A.r,A.r,.007,96),mats.cap),ring=new T.Mesh(new T.RingGeometry(A.r*.75,A.r*.84,96),mats.ring);d.castShadow=true;ring.rotation.x=-Math.PI/2;ring.position.y=.0037;g.add(d,ring);g.position.set(x,y,z);if(i==1)g.rotation.x=Math.PI/2;links[i].add(g)}
+ for(const [i,x,y,z,r=A.r,rx=i==1?Math.PI/2:0] of A.caps){const small=r<A.r,h=small?.013:.007,g=new T.Group(),d=new T.Mesh(new T.CylinderGeometry(r,r,h,96),small?[mats.ring,mats.cap,mats.cap]:mats.cap),ring=new T.Mesh(new T.RingGeometry(r*.75,r*.84,96),mats.ring);d.castShadow=true;ring.rotation.x=-Math.PI/2;ring.position.y=h/2+.0002;g.add(d,ring);g.position.set(x,y,z);g.rotation.x=rx;links[i].add(g)}
  return {root,links,js,A}}
 const pose=(r,a)=>r.js.forEach((g,i)=>g.rotation.set(0,r.A.J[i][3]==1?rad(a[i]):0,r.A.J[i][3]==2?rad(a[i]):0));
 const at=(r,i,v=[0,0,0])=>{r.root.updateWorldMatrix(true,true);return r.links[i].localToWorld(new T.Vector3(...v))};

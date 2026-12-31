@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Valente robot arm</title>
-<meta name="claude:search" content="Product website for Valente, a six-axis collaborative robot arm in 5 kg and 12 kg models. Visitors turn both arms in a live 3D view, move the joints, watch live demos of collision detection, compliance and path planning, compare them with other arms, choose a CAN, EtherCAT or RS-485 connection and check accuracy data, the Python SDK, ROS 2 with RViz, PLC line integration and specifications. Dark graphite pages with large photographs and orange accents.">
+<meta name="claude:search" content="Product website for Valente, a six-axis collaborative robot arm in 5 kg and 12 kg models. Visitors turn both arms in a live 3D view, move the joints, watch live demos of collision detection, compliance and path planning, swap end effectors on the wrist, compare them with other arms, choose a CAN, EtherCAT or RS-485 connection and check accuracy data, the Python SDK, ROS 2 with RViz, PLC line integration and specifications. Dark graphite pages with large photographs and orange accents.">
 <meta name="description" content="Valente is a six-axis collaborative robot arm in 5 kg and 12 kg models, with CAN, EtherCAT or RS-485 and no control cabinet.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="img/valente-mark-dark.svg">
@@ -36,7 +36,7 @@ nav .w{display:flex;align-items:center;gap:20px;height:68px}
 nav a{text-decoration:none;font-size:15px}nav a:not(.b):hover{color:var(--o)}
 .lg{display:flex;align-items:center;gap:10px;font-size:23px!important;font-weight:650;font-stretch:122%;margin-right:auto}.lg img{height:30px}
 nav .b{min-height:44px;padding:0 18px}
-@media(max-width:1120px){nav a:not(.lg):not(.b){display:none}}
+@media(max-width:1180px){nav a:not(.lg):not(.b){display:none}}
 .hero{position:relative;background:#22252a;height:min(calc(100svh - 68px),56vw);min-height:560px;overflow:hidden}
 .hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 50%}
 .hero .w{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(28px,5vw,72px)}
@@ -45,7 +45,7 @@ h1{font-size:clamp(64px,11.4vw,176px);letter-spacing:-.045em;margin-left:-.05em}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 @media(max-width:760px){.hero{height:calc(100svh - 68px);max-height:860px}.hero .w{justify-content:space-between;padding-top:28px}.hero picture img{object-position:88% 100%}.hero .cta{margin-top:auto}.hero .q{display:none}}
 </style>
-<nav aria-label="Main"><div class="w"><a class="lg" href="#top"><img src="img/valente-mark.svg" alt="">Valente</a><a href="#models">Models</a><a href="#view3d">3D view</a><a href="#modes">Modes</a><a href="#accuracy">Accuracy</a><a href="#connect">Connections</a><a href="#software">Software</a><a href="#ros">ROS&nbsp;2</a><a href="#line">PLC</a><a href="#specs">Specifications</a><a class="b" href="#contact">Book a demo</a></div></nav>
+<nav aria-label="Main"><div class="w"><a class="lg" href="#top"><img src="img/valente-mark.svg" alt="">Valente</a><a href="#models">Models</a><a href="#view3d">3D view</a><a href="#modes">Modes</a><a href="#tools">Tools</a><a href="#accuracy">Accuracy</a><a href="#connect">Connections</a><a href="#software">Software</a><a href="#ros">ROS&nbsp;2</a><a href="#line">PLC</a><a href="#specs">Specifications</a><a class="b" href="#contact">Book a demo</a></div></nav>
 
 <header class="hero" id="top">
 <picture><source media="(max-width:760px)" srcset="img/hero-phone.webp"><img src="img/hero.webp" alt="Valente robot arm, black housings and carbon-fibre tubes, in a dark studio"></picture>
@@ -113,7 +113,7 @@ figcaption{padding:16px 2px 10px}figcaption p{font-size:16px;color:var(--m);max-
 <section class="s" id="arm"><div class="w">
 <div class="hd"><h2>Carbon where it moves, metal where it carries</h2><p class="sub">Carbon-fibre tubes link housings that hold the motor, gearbox, encoders and drive. The outside stays clean, with no loose parts between the links.</p></div>
 <div class="ph">
-<figure class="big"><img src="img/joint.webp" alt="Close view of the elbow joint with its orange light ring" loading="lazy"><figcaption><h3>Light on the joint</h3><p>A ring on the joint shows the state of the arm, so people nearby can read it at a glance.</p></figcaption></figure>
+<figure class="big"><img src="img/joint.webp" alt="Close view of the elbow joint with its orange light ring" loading="lazy"><figcaption><h3>Light on every joint</h3><p>A ring on each of the six joints shows the state of the arm, so people nearby can read it at a glance.</p></figcaption></figure>
 <figure><img src="img/flange.webp" alt="Metal tool flange at the end of the wrist" loading="lazy"><figcaption><h3>Tool flange</h3><p>Grippers, vacuum, grinding, welding and probing tools are set up in the software.</p></figcaption></figure>
 <figure><img src="img/tube.webp" alt="Carbon-fibre upper arm rising from the shoulder joint" loading="lazy"><figcaption><h3>Carbon-fibre links</h3><p>On Valente 12 they span 595 and 571.5&nbsp;mm between joint axes, and the whole arm weighs 36&nbsp;kg.</p></figcaption></figure>
 <figure class="big"><img src="img/elbow.webp" alt="The elbow seen from the rear, one smooth black housing" loading="lazy"><figcaption><h3>Two encoders in every joint</h3><p>One absolute encoder on the motor side and one on the output side. 17-bit each.</p></figcaption></figure>
@@ -157,6 +157,20 @@ figcaption{padding:16px 2px 10px}figcaption p{font-size:16px;color:var(--m);max-
 </div></section>
 
 <style>
+.tz{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:28px 4vw;margin-top:clamp(28px,4vw,48px)}
+.tn{display:flex;flex-direction:column}.tn button{font:inherit;font-stretch:112%;font-weight:600;font-size:20px;color:var(--ink2);background:none;border:0;border-top:1px solid #9da1a7;text-align:left;min-height:56px;padding:12px 0;cursor:pointer}.tn button:hover{color:var(--ink)}.tn button[aria-selected=true]{color:var(--ink);border-top:3px solid var(--o)}
+#tl{position:relative;height:clamp(440px,48vw,680px);border-radius:8px;overflow:hidden;background:radial-gradient(80% 70% at 50% 40%,#6a707b,#363b42 60%,#23262b)}#tgl{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s}#tl.on #tgl{opacity:1}#tmsg{position:absolute;left:24px;top:22px;color:var(--w)}
+.tf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 4vw;margin-top:clamp(28px,4vw,48px)}.tf h3{margin-bottom:8px}.tf p{color:var(--ink2)}
+@media(max-width:860px){.tz,.tf{grid-template-columns:minmax(0,1fr)}.tn{flex-direction:row;flex-wrap:wrap;gap:8px}.tn button,.tn button[aria-selected=true]{border:0;border-radius:6px;background:#c1c4c8;padding:0 16px;min-height:48px;font-size:16px}.tn button[aria-selected=true]{background:var(--o)}#tl{height:400px}}
+</style>
+<section class="s li" id="tools"><div class="w"><h2 style="max-width:18ch">Suitable for all kinds of end effectors</h2>
+<div class="tz"><div class="tn" role="tablist" aria-label="End effectors"><button role="tab" data-tool="gripper" aria-selected="true">Gripper</button><button role="tab" data-tool="vacuum" aria-selected="false">Vacuum</button><button role="tab" data-tool="spindle" aria-selected="false">Drilling spindle</button><button role="tab" data-tool="grinder" aria-selected="false">Grinder</button><button role="tab" data-tool="welding" aria-selected="false">Welding torch</button><button role="tab" data-tool="probe" aria-selected="false">Touch probe</button></div>
+<div id="tl"><canvas id="tgl" aria-label="Live 3D model of the wrist with the selected tool"></canvas><p id="tmsg">Loading…</p></div></div>
+<div class="tf"><div><h3>Bolts straight on</h3><p>Valente&nbsp;5 has the common ISO&nbsp;9409-1 flange with four M6 screws on Ø50&nbsp;mm. Valente&nbsp;12 has six M6 on Ø50&nbsp;mm, and an adapter plate fits tools made for other patterns.</p></div><div><h3>Talks to your tool</h3><p>Four digital outputs, RS-232, RS-485, Modbus&nbsp;RTU, CAN or EtherCAT, all from the same software.</p></div><div><h3>Ready in the software</h3><p>Pick the tool type, then set its tip, weight and size. The collision check covers the tool as well. A custom type is there for your own design.</p></div></div>
+<p class="sub" style="font-size:14px;margin-top:28px">Tools shown as examples. The tool and the part together must stay within the rated payload.</p>
+</div></section>
+
+<style>
 .bus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.bus>div{background:var(--g2);border-radius:8px;padding:clamp(22px,2.6vw,36px)}.bus h3{font-size:clamp(26px,2.8vw,40px)}.bus p{margin-top:12px;color:var(--m)}.bus b{display:block;margin-top:18px;font-weight:600}
 .line{width:100%;height:auto;margin-bottom:34px}.line text{font:600 17px Archivo,Arial,sans-serif;fill:#f4f5f6}
 .line .p{display:none}@media(max-width:860px){.bus{grid-template-columns:minmax(0,1fr)}}@media(max-width:620px){.line .d{display:none}.line .p{display:block}}
@@ -175,10 +189,10 @@ figcaption{padding:16px 2px 10px}figcaption p{font-size:16px;color:var(--m);max-
 @media(max-width:860px){.ac{grid-template-columns:minmax(0,1fr)}.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section class="s li" id="accuracy"><div class="w">
-<h2 style="max-width:20ch;margin-bottom:clamp(28px,4vw,48px)">626 returns to the same points, all within 0.02&nbsp;mm</h2>
-<div class="ac"><div><div class="n">0.014<span class="u" style="font-size:.36em">mm</span></div><p>Repeatability of a real Valente&nbsp;12 over 209 cycles, calculated with the ISO&nbsp;9283 formula from the joint encoders. A sheet of office paper is about seven times thicker.</p></div>
-<svg id="ch" role="img" aria-label="626 dots, one for each return, packed in a small cluster at the centre of a ring that marks the rated 0.1 mm"></svg></div>
-<div class="three"><div><div class="n">93 min</div>without a drive message lost to a timeout</div><div><div class="n">1.18 million</div>samples of position, speed and torque recorded on the real arm</div><div><div class="n">100 Hz</div>control and recording on all six joints</div><div><div class="n">17-bit</div>absolute encoders, two in every joint</div></div>
+<h2 style="max-width:20ch;margin-bottom:clamp(28px,4vw,48px)">Back to the same point, within 0.02&nbsp;mm</h2>
+<div class="ac"><div><div class="n">0.014<span class="u" style="font-size:.36em">mm</span></div><p>Repeatability of a real Valente&nbsp;12, calculated with the ISO&nbsp;9283 formula from the joint encoders. A sheet of office paper is about seven times thicker.</p></div>
+<svg id="ch" role="img" aria-label="Dots, one for each return, packed in a small cluster at the centre of a ring that marks the rated 0.1 mm"></svg></div>
+<div class="three"><div><div class="n">5 times</div>closer than the rated ±0.1&nbsp;mm, for every return we measured</div><div><div class="n">6 joints</div>report position, speed and torque while the arm works</div><div><div class="n">100 Hz</div>control and recording on all six joints</div><div><div class="n">17-bit</div>absolute encoders, two in every joint</div></div>
 <p class="sub" style="font-size:14px;margin-top:28px;max-width:88ch">Measured on 2 December 2026 at 25% program speed. The encoders do not see bending of the arm itself, so we rate Valente&nbsp;12 at ±0.1&nbsp;mm and can measure it on your part with a contact sensor. Average distance from the planned path while moving: 0.4&nbsp;mm.</p>
 </div></section>
 
@@ -246,8 +260,9 @@ footer{padding-block:32px}footer .w{display:flex;flex-wrap:wrap;gap:10px 28px;al
 <section class="ct" id="contact"><img src="img/flange.webp" alt="" loading="lazy"><div class="w"><h2 style="font-size:clamp(44px,7vw,104px);max-width:9ch">See it move your part</h2><p style="margin:22px 0 30px;font-size:19px;max-width:38ch">Tell us the part, its weight and the cycle time you need. We will show you the arm doing it.</p><p id="how" style="font-weight:600">Contact details are being added.</p></div></section>
 <footer><div class="w"><span class="lg" style="color:var(--w)"><img src="img/valente-mark.svg" alt="">Valente</span><span>Valente 12 with CAN: model 14R-12P-CAN</span><span>Images are computer renderings of the arm’s CAD model.</span><a href="#top">Back to top</a></div></footer>
 
-<script src="main.js?v=2"></script>
-<script src="viewer.js?v=2"></script>
-<script src="demos.js?v=3"></script>
+<script src="main.js?v=4"></script>
+<script src="viewer.js?v=5"></script>
+<script src="demos.js?v=5"></script>
+<script src="tools.js?v=5"></script>
 </body>
 </html>
