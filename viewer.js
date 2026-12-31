@@ -10,9 +10,15 @@ const ARMS={
 const LIM=[180,90,160,100,180,360],HOME=[-152,-30,98,22,-90,0];
 let T,ren,scene,cam,ctl,mats,cur,name='valente-12',q=[...HOME],dimOn=false,dirty=true,visible=true,spin=!matchMedia('(prefers-reduced-motion:reduce)').matches,tween=null;
 const built={};
+// three.js and the 12 kg model are shared with the mode demos (demos.js)
+let base;const lib=(...more)=>Promise.all([base??=Promise.all([script('vendor/three.min.js?v=2'),script('models/valente-12.js')]),...more.map(script)]).then(()=>T=window.THREE);
 const script=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error(src));document.head.append(s)});
 
-function studio(){
+function materials(){
+  const P=o=>new T.MeshPhysicalMaterial({side:T.DoubleSide,...o});
+  return {black:P({color:'#1a1c20',roughness:.42,metalness:.1,clearcoat:.25,clearcoatRoughness:.4}),alu:P({color:'#c9ccd0',roughness:.28,metalness:1}),cast:P({color:'#a4a8ad',roughness:.42,metalness:1}),steel:P({color:'#8a8e94',roughness:.32,metalness:1}),carbon:P({map:weave(),roughness:.35,metalness:.3,clearcoat:1,clearcoatRoughness:.08}),cap:P({color:'#08090a',roughness:.7,specularIntensity:.35}),ring:new T.MeshBasicMaterial({color:'#ff7a0a',toneMapped:false})};
+}
+function studio(ren){
  const s=new T.Scene();s.background=new T.Color(.05,.055,.065);
  const lamp=(x,y,z,w,h,i,c)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(i),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,.6,0);s.add(m)};
  lamp(0,6,1,6,2,9,'#f2f5ff');lamp(-6,2.2,-1.5,1.1,6,11,'#dfe9ff');lamp(6,2.2,-1.5,1.1,6,11,'#ffd9b0');lamp(-4,2,5,2.4,4,1.6,'#fff6ea');lamp(5,1.5,4,2,4,1.2,'#e8eefc');lamp(0,2,-7,8,2,1.4,'#c3c8d4');
@@ -21,7 +27,7 @@ function weave(){
  const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d'),n=16,s=16;
  for(let y=0;y<n;y++)for(let x=0;x<n;x++){const over=((x+y)%4)<2,r=over?g.createLinearGradient(0,y*s,0,(y+1)*s):g.createLinearGradient(x*s,0,(x+1)*s,0),a=over?'#34373c':'#141518',b=over?'#191b1e':'#0d0e10';r.addColorStop(0,b);r.addColorStop(.5,a);r.addColorStop(1,b);g.fillStyle=r;g.fillRect(x*s,y*s,s,s)}
  const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t}
-function build(id){
+function build(id,mats){
  const A=ARMS[id],M=window.VALENTE_MODELS[id],bin=Uint8Array.from(atob(M.data),c=>c.charCodeAt(0)).buffer;
  const root=new T.Group(),links=[],js=[];let par=root;root.rotation.x=-Math.PI/2;
  for(let i=0;i<7;i++){const g=new T.Group();if(i){g.position.set(...A.J[i-1].slice(0,3));js.push(g)}par.add(g);links.push(g);par=g}
@@ -47,7 +53,7 @@ const VIEWS={
 function go(v,ms=900){const [p,t]=VIEWS[v](cur);const k=box.clientWidth<620&&v=='arm'?1.35:1;const P=new T.Vector3(...p),G=new T.Vector3(...t);P.sub(G).multiplyScalar(k).add(G);
  if(!ms||matchMedia('(prefers-reduced-motion:reduce)').matches){cam.position.copy(P);ctl.target.copy(G);dirty=true;return}
  tween={a:cam.position.clone(),b:ctl.target.clone(),P,G,t:performance.now(),ms}}
-function show(id,first){name=id;if(!built[id])built[id]=build(id);if(cur)scene.remove(cur.root);cur=built[id];scene.add(cur.root);pose(cur,q);if(!clear(cur,q)){q=[...HOME];pose(cur,q);sync()}
+function show(id,first){name=id;if(!built[id])built[id]=build(id,mats);if(cur)scene.remove(cur.root);cur=built[id];scene.add(cur.root);pose(cur,q);if(!clear(cur,q)){q=[...HOME];pose(cur,q);sync()}
  for(const b of document.querySelectorAll('[data-arm]'))b.setAttribute('aria-pressed',b.dataset.arm==id);setDims(dimOn);if(!dimOn)go('arm',first?0:700);dirty=true}
 const sync=()=>document.querySelectorAll('#jo input').forEach((e,i)=>{e.value=q[i];e.nextElementSibling.textContent=q[i]+'°'});
 function setDims(on){dimOn=on;$('#vdim').setAttribute('aria-pressed',on);$('#dims').innerHTML='';if(on){spin=false;q=[0,0,0,0,0,0];pose(cur,q);sync();const h=cur.A.total/1000;tween=null;const n=box.clientWidth<620;cam.position.set(h*(n?3.3:2.45),h*.45,n?.1:0);ctl.target.set(0,h*.45,n?.1:0)}dirty=true}
@@ -62,20 +68,21 @@ function frame(now){requestAnimationFrame(frame);if(!visible)return;
 async function start(){
  try{
   msg.textContent='Loading the 3D models…';
-  await Promise.all([script('vendor/three.min.js'),script('models/valente-12.js'),script('models/valente-5.js')]);T=window.THREE;
+  await lib('models/valente-5.js');
   const cv=$('#gl');ren=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});ren.setPixelRatio(Math.min(2,devicePixelRatio));ren.toneMapping=T.ACESFilmicToneMapping;ren.toneMappingExposure=1.15;ren.shadowMap.enabled=true;ren.shadowMap.type=T.PCFSoftShadowMap;
-  scene=new T.Scene();scene.environment=studio();cam=new T.PerspectiveCamera(30,1,.02,30);
-  const P=o=>new T.MeshPhysicalMaterial({side:T.DoubleSide,...o});
-  mats={black:P({color:'#1a1c20',roughness:.42,metalness:.1,clearcoat:.25,clearcoatRoughness:.4}),alu:P({color:'#c9ccd0',roughness:.28,metalness:1}),cast:P({color:'#a4a8ad',roughness:.42,metalness:1}),steel:P({color:'#8a8e94',roughness:.32,metalness:1}),carbon:P({map:weave(),roughness:.35,metalness:.3,clearcoat:1,clearcoatRoughness:.08}),cap:P({color:'#08090a',roughness:.7,specularIntensity:.35}),ring:new T.MeshBasicMaterial({color:'#ff7a0a',toneMapped:false})};
+  scene=new T.Scene();scene.environment=studio(ren);cam=new T.PerspectiveCamera(30,1,.02,30);
+  mats=materials();
   const key=new T.SpotLight('#fff8ee',38,0,.6,.7,2);key.position.set(-1.8,4.2,2.6);key.target.position.set(0,.5,0);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.camera.near=1.5;key.shadow.camera.far=8;key.shadow.bias=-.0003;key.shadow.normalBias=.002;key.shadow.radius=4;scene.add(key,key.target);
   const fl=new T.Mesh(new T.CircleGeometry(3,64),new T.ShadowMaterial({opacity:.5}));fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;scene.add(fl);
   ctl=new T.OrbitControls(cam,cv);ctl.enableDamping=true;ctl.enablePan=false;ctl.minDistance=.35;ctl.maxDistance=6;ctl.maxPolarAngle=Math.PI*.82;ctl.autoRotateSpeed=.7;ctl.enableZoom=false;cv.style.touchAction='pan-y';
   ctl.addEventListener('start',()=>{spin=false;tween=null});ctl.addEventListener('change',()=>{dirty=true});
   // the mouse wheel zooms only after the visitor has clicked the arm, so the page still scrolls
   cv.addEventListener('pointerdown',()=>{ctl.enableZoom=true});box.addEventListener('mouseleave',()=>{ctl.enableZoom=false});
-  size();show(name,true);new ResizeObserver(size).observe(box);new IntersectionObserver(e=>{visible=e[0].isIntersecting;dirty=true}).observe(box);
+  size();show(name,true);new ResizeObserver(size).observe(box);new IntersectionObserver(e=>{visible=e.at(-1).isIntersecting;dirty=true}).observe(box);
   msg.hidden=true;box.classList.add('on');requestAnimationFrame(frame);box.dataset.ready='1'
  }catch(e){msg.textContent='The 3D view needs WebGL, which this browser has turned off. The photos show the same arm.';console.error(e)}}
+
+window.VALENTE_KIT={lib,studio,materials,build};
 
 $('#jo').innerHTML=LIM.map((l,i)=>`<label for="j${i+1}">J${i+1}<input id="j${i+1}" type="range" min="${-l}" max="${l}" step="1" value="${HOME[i]}"><output>${HOME[i]}°</output></label>`).join('');
 $('#jo').addEventListener('input',e=>{if(!cur)return;if(dimOn)setDims(false);spin=false;const i=+e.target.id[1]-1,n=[...q];n[i]=+e.target.value;if(clear(cur,n))q=n;sync();dirty=true});
@@ -85,5 +92,5 @@ document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{if(!cur)retur
 $('#vdim').onclick=()=>{if(!cur)return;const on=!dimOn;if(!on)q=[...HOME];setDims(on);if(!on){pose(cur,q);sync();go('arm')}};
 const zoom=k=>{if(!cur)return;spin=false;tween=null;const d=cam.position.clone().sub(ctl.target),L=Math.min(6,Math.max(.35,d.length()*k));cam.position.copy(ctl.target).add(d.setLength(L));dirty=true};
 $('#vin').onclick=()=>zoom(.8);$('#vout').onclick=()=>zoom(1.25);
-const near=new IntersectionObserver(e=>{if(e[0].isIntersecting){near.disconnect();start()}},{rootMargin:'700px'});near.observe(box);
+const near=new IntersectionObserver(e=>{if(e.at(-1).isIntersecting){near.disconnect();start()}},{rootMargin:'700px'});near.observe(box);
 }
