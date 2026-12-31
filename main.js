@@ -34,7 +34,7 @@ const draw=()=>{const W=svg.clientWidth,wide=W>540,r=wide?W*.215:W*.36,H=wide?r*
  const dots=(c,mm,z,o)=>ret.map(p=>`<circle cx="${(c[0]+p[0]/1e4/mm*r).toFixed(1)}" cy="${(c[1]-p[1]/1e4/mm*r).toFixed(1)}" r="${z}" fill="#ff7a0a" fill-opacity="${o}"/>`).join('');
  const s=r*.02/.1;const link=wide?`<path d="M${a[0]} ${a[1]-s}L${b[0]} ${b[1]-r}M${a[0]} ${a[1]+s}L${b[0]} ${b[1]+r}" stroke="#16181b" stroke-width="1"/>`:`<path d="M${a[0]-s} ${a[1]}L${b[0]-r} ${b[1]}M${a[0]+s} ${a[1]}L${b[0]+r} ${b[1]}" stroke="#16181b" stroke-width="1"/>`;
  const t=(c,x,k='')=>`<text class="${k}" x="${c[0]}" y="${c[1]-r-10}" text-anchor="middle">${x}</text>`;
- svg.innerHTML=`<circle cx="${a[0]}" cy="${a[1]}" r="${r}" fill="#e6e7e9"/>`+link+`<circle cx="${b[0]}" cy="${b[1]}" r="${r}" fill="#f4f5f6"/>`+cross(a)+cross(b)+ring(a,r,'stroke-width="2" stroke-dasharray="6 5"')+ring(a,s,'stroke-width="2"')+ring(b,r,'stroke-width="2"')+ring(b,r/2,'stroke-width="1"')+dots(a,.1,1.6,.8)+dots(b,.02,wide?3.6:3,.75)+t(a,'Ring: rated 0.1 mm','k')+t(b,'5 times closer, ring: 0.02 mm','k')+`<text x="${b[0]+5}" y="${b[1]-r/2-6}">0.01 mm</text>`};
+ svg.innerHTML=`<circle cx="${a[0]}" cy="${a[1]}" r="${r}" fill="#e6e7e9"/>`+link+`<circle cx="${b[0]}" cy="${b[1]}" r="${r}" fill="#f4f5f6"/>`+cross(a)+cross(b)+ring(a,r,'stroke-width="2" stroke-dasharray="6 5"')+ring(a,s,'stroke-width="2"')+ring(b,r,'stroke-width="2"')+ring(b,r/2,'stroke-width="1"')+dots(a,.1,1.6,.8)+dots(b,.02,wide?3.6:3,.75)+t(a,'Ring: rated 0.1 mm','k')+t(b,'Zoomed in, ring: 0.02 mm','k')+`<text x="${b[0]+5}" y="${b[1]-r/2-6}">0.01 mm</text>`};
 const ro=new ResizeObserver(draw);ro.observe(svg);
 // PLC signal timing: one example cycle, seconds
 {
