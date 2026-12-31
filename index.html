@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>Valente robot arm</title>
-<meta name="claude:search" content="Product website for Valente, a six-axis collaborative robot arm with a 12 kg payload and 1281.5 mm reach. Visitors look at studio photos, compare it with other arms, check accuracy data, software and the full specification. Dark graphite pages with large photographs and orange accents.">
-<meta name="description" content="Valente is a six-axis collaborative robot arm: 12 kg payload, 1281.5 mm reach, no control cabinet.">
+<meta name="claude:search" content="Product website for Valente, a six-axis collaborative robot arm in 5 kg and 12 kg models. Visitors turn both arms in a live 3D view, move the joints, compare them with other arms, choose a CAN, EtherCAT or RS-485 connection and check accuracy data, software and specifications. Dark graphite pages with large photographs and orange accents.">
+<meta name="description" content="Valente is a six-axis collaborative robot arm in 5 kg and 12 kg models, with CAN, EtherCAT or RS-485 and no control cabinet.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="img/valente-mark-dark.svg">
 <style>
@@ -31,7 +31,7 @@ p{margin:0;max-width:62ch}a{color:inherit}
 <body>
 
 <style>
-nav{position:sticky;top:0;z-index:5;background:rgb(22 24 27/.92)}
+nav{position:sticky;top:0;z-index:5;background:rgb(22 24 27/.98)}
 nav .w{display:flex;align-items:center;gap:28px;height:68px}
 nav a{text-decoration:none;font-size:15px}nav a:not(.b):hover{color:var(--o)}
 .lg{display:flex;align-items:center;gap:10px;font-size:23px!important;font-weight:650;font-stretch:122%;margin-right:auto}.lg img{height:30px}
@@ -45,21 +45,43 @@ h1{font-size:clamp(64px,11.4vw,176px);letter-spacing:-.045em;margin-left:-.05em}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 @media(max-width:760px){.hero{height:calc(100svh - 68px);max-height:860px}.hero .w{justify-content:space-between;padding-top:28px}.hero picture img{object-position:88% 100%}.hero .cta{margin-top:auto}.hero .q{display:none}}
 </style>
-<nav aria-label="Main"><div class="w"><a class="lg" href="#top"><img src="img/valente-mark.svg" alt="">Valente</a><a href="#arm">The arm</a><a href="#accuracy">Accuracy</a><a href="#software">Software</a><a href="#specs">Specifications</a><a class="b" href="#contact">Book a demo</a></div></nav>
+<nav aria-label="Main"><div class="w"><a class="lg" href="#top"><img src="img/valente-mark.svg" alt="">Valente</a><a href="#models">Models</a><a href="#view3d">3D view</a><a href="#connect">Connections</a><a href="#software">Software</a><a href="#specs">Specifications</a><a class="b" href="#contact">Book a demo</a></div></nav>
 
 <header class="hero" id="top">
 <picture><source media="(max-width:760px)" srcset="img/hero-phone.webp"><img src="img/hero.webp" alt="Valente robot arm, black housings and carbon-fibre tubes, in a dark studio"></picture>
-<div class="w"><div><h1>Valente</h1><p>A six-axis collaborative arm that lifts 12&nbsp;kg and needs no control cabinet.</p></div><div class="cta"><a class="b" href="#contact">Book a demo</a><a class="b q" href="#specs">See the specifications</a></div></div>
+<div class="w"><div><h1>Valente</h1><p>A six-axis collaborative arm for 5&nbsp;or&nbsp;12&nbsp;kg, with no control cabinet.</p></div><div class="cta"><a class="b" href="#contact">Book a demo</a><a class="b q" href="#view3d">See it in 3D</a></div></div>
 </header>
 
 <style>
-.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;padding-block:44px}
-.facts .n{font-size:clamp(30px,3.7vw,54px);white-space:nowrap}.facts small,.u{font-size:.5em;letter-spacing:0;margin-left:.18em}
-@media(max-width:760px){.facts{grid-template-columns:1fr 1fr}}
+.duo{position:relative;background:#2b2e34}.duo img{width:100%;aspect-ratio:2/1;object-fit:cover}.duo h2{position:absolute;left:calc(max(0px,(100vw - 1360px)/2) + max(5vw,20px));top:clamp(28px,5vw,72px);max-width:12ch}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 6vw;padding-block:44px 52px}
+.two h3{font-size:clamp(28px,3vw,42px);margin-bottom:22px}.two ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 20px}
+.two .n{font-size:clamp(24px,2.7vw,40px);white-space:nowrap}.two small,.u{font-size:.5em;letter-spacing:0;margin-left:.18em}
+@media(max-width:760px){.duo{background:var(--g)}.duo h2{position:static;max-width:none;padding:56px 20px 28px}.duo img{aspect-ratio:1.42;object-position:72% 50%}.two{grid-template-columns:minmax(0,1fr);gap:44px}}
 </style>
-<section style="background:var(--o);color:#16181b"><div class="w facts">
-<div><div class="n">12<small>kg</small></div>Rated payload</div><div><div class="n">1281.5<small>mm</small></div>Working radius</div><div><div class="n">±0.1<small>mm</small></div>Rated repeatability</div><div><div class="n">36<small>kg</small></div>Arm weight</div>
-</div></section>
+<section id="models"><div class="duo"><img src="img/duo.webp" alt="Valente 5 and Valente 12 side by side at the same scale" loading="lazy"><h2>Two sizes, one design</h2></div>
+<div style="background:var(--o);color:#16181b"><div class="w two">
+<div><h3>Valente 5</h3><ul><li><div class="n">5<small>kg</small></div>Rated payload</li><li><div class="n">912<small>mm</small></div>Working radius</li><li><div class="n">±0.05<small>mm</small></div>Rated repeatability</li><li><div class="n">24<small>kg</small></div>Arm weight</li></ul></div>
+<div><h3>Valente 12</h3><ul><li><div class="n">12<small>kg</small></div>Rated payload</li><li><div class="n">1281.5<small>mm</small></div>Working radius</li><li><div class="n">±0.1<small>mm</small></div>Rated repeatability</li><li><div class="n">36<small>kg</small></div>Arm weight</li></ul></div>
+</div></div></section>
+
+<style>
+#view3d{padding-block:clamp(72px,9vw,130px) 0}
+.vt{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:end;justify-content:space-between;margin-bottom:28px}.vt p{margin-top:14px}
+.sg{display:flex;flex-wrap:wrap;gap:8px}.sg button{font:inherit;font-weight:500;font-size:16px;min-height:44px;padding:0 18px;border:0;border-radius:6px;background:#33373d;color:var(--w);cursor:pointer}.sg button:hover{background:#434850}.sg button[aria-pressed=true]{background:var(--o);color:#16181b}
+#view{position:relative;height:clamp(460px,78vh,860px);background:radial-gradient(90% 70% at 62% 38%,#5b606a,#30343a 55%,#1d2024)}
+#gl{position:absolute;inset:0;width:100%;height:100%;cursor:grab;opacity:0;transition:opacity .5s}#view.on #gl{opacity:1}#gl:active{cursor:grabbing}
+#vmsg{position:absolute;inset:0;margin:auto;height:4em;width:min(90%,420px);max-width:none;text-align:center}
+#dims{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#dims path{stroke:#fff;stroke-width:1.5;fill:none}#dims text{fill:#fff;font:600 15px Archivo,Arial,sans-serif}
+.vw{position:relative}.vb{position:absolute;left:calc(max(0px,(100vw - 1360px)/2) + max(5vw,20px));right:calc(max(0px,(100vw - 1360px)/2) + max(5vw,20px));bottom:22px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;pointer-events:none}.vb .sg{pointer-events:auto}.vb .sg button{background:rgb(22 24 27/.82)}.vb .sg button:hover{background:#434850}.vb .sg button[aria-pressed=true]{background:var(--o)}
+.jp{background:var(--g2);padding-block:28px 34px}.jp h3{margin:0}.jh{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:14px}
+#jo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 40px}#jo label{display:grid;grid-template-columns:28px minmax(0,1fr) 52px;gap:12px;align-items:center;min-height:44px;font-weight:500}#jo output{text-align:right;color:var(--m);font-variant-numeric:tabular-nums}#jo input{width:100%;height:44px;accent-color:var(--o);cursor:pointer}
+@media(max-width:860px){#jo{grid-template-columns:minmax(0,1fr)}#view{height:clamp(400px,60vh,560px)}.vb{position:static;padding:14px max(5vw,20px) 4px;background:var(--g2);gap:8px}.vb .sg button{background:#33373d}.vb .sg button{padding:0 13px;font-size:15px}}
+</style>
+<section id="view3d"><div class="w vt"><div><h2>Look at it from every side</h2><p class="sub">Drag to turn the arm. Click it, then scroll to zoom, or pinch on a phone.</p></div><div class="sg" role="group" aria-label="Model"><button data-arm="valente-5" aria-pressed="false">Valente 5</button><button data-arm="valente-12" aria-pressed="true">Valente 12</button></div></div>
+<div class="vw"><div id="view"><canvas id="gl" aria-label="Live 3D model of the arm"></canvas><svg id="dims" aria-hidden="true"></svg><p id="vmsg">3D view</p></div>
+<div class="vb"><div class="sg" role="group" aria-label="Views"><button data-view="arm">Whole arm</button><button data-view="elbow">Elbow</button><button data-view="flange">Tool flange</button><button data-view="base">Base</button><button id="vdim" aria-pressed="false">Dimensions</button></div><div class="sg"><button id="vout" aria-label="Zoom out">−</button><button id="vin" aria-label="Zoom in">+</button></div></div></div>
+<div class="jp"><div class="w"><div class="jh"><h3>Move the joints</h3><div class="sg"><button id="vreset">Reset</button></div></div><div id="jo"></div></div></div></section>
 
 <style>
 .hd{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px 6vw;align-items:end;margin-bottom:clamp(36px,5vw,72px)}
@@ -74,7 +96,7 @@ figcaption{padding:16px 2px 10px}figcaption p{font-size:16px;color:var(--m);max-
 <div class="ph">
 <figure class="big"><img src="img/joint.webp" alt="Close view of the elbow joint with its orange light ring" loading="lazy"><figcaption><h3>Light on the joint</h3><p>A ring on the joint shows the state of the arm, so people nearby can read it at a glance.</p></figcaption></figure>
 <figure><img src="img/flange.webp" alt="Metal tool flange at the end of the wrist" loading="lazy"><figcaption><h3>Tool flange</h3><p>Grippers, vacuum, grinding, welding and probing tools are set up in the software.</p></figcaption></figure>
-<figure><img src="img/tube.webp" alt="Carbon-fibre upper arm rising from the shoulder joint" loading="lazy"><figcaption><h3>Carbon-fibre links</h3><p>Two tubes, 595 and 571.5&nbsp;mm between joint axes, keep the arm at 36&nbsp;kg.</p></figcaption></figure>
+<figure><img src="img/tube.webp" alt="Carbon-fibre upper arm rising from the shoulder joint" loading="lazy"><figcaption><h3>Carbon-fibre links</h3><p>On Valente 12 they span 595 and 571.5&nbsp;mm between joint axes, and the whole arm weighs 36&nbsp;kg.</p></figcaption></figure>
 <figure class="big"><img src="img/elbow.webp" alt="The elbow seen from the rear, one smooth black housing" loading="lazy"><figcaption><h3>Two encoders in every joint</h3><p>One absolute encoder on the motor side and one on the output side. 17-bit each.</p></figcaption></figure>
 </div></div></section>
 
@@ -85,7 +107,7 @@ figcaption{padding:16px 2px 10px}figcaption p{font-size:16px;color:var(--m);max-
 .load .t{margin-left:auto;width:33%}
 @media(max-width:760px){.load{display:block}.load img{position:static;height:auto;aspect-ratio:1;object-position:36% 50%}.load .t{width:auto;padding-block:28px 56px}}
 </style>
-<section class="load"><img src="img/load.webp" alt="Valente holding an orange 12 kg test weight" loading="lazy"><div class="w"><div class="t"><div class="n">12<span class="u" style="font-size:.38em">kg</span></div><p style="font-size:20px;margin-top:14px">Rated at the flange. Mount the arm on a floor, a wall or a ceiling.</p></div></div></section>
+<section class="load"><img src="img/load.webp" alt="Valente holding an orange 12 kg test weight" loading="lazy"><div class="w"><div class="t"><div class="n">12<span class="u" style="font-size:.38em">kg</span></div><p style="font-size:20px;margin-top:14px">Valente 12, rated at the flange. Mount it on a floor, a wall or a ceiling.</p></div></div></section>
 
 <style>
 .rc{padding-top:clamp(72px,9vw,130px);overflow:hidden}.rc>img{width:100%;margin-top:12px;-webkit-mask:linear-gradient(transparent,#000 22%);mask:linear-gradient(transparent,#000 22%)}
@@ -93,9 +115,9 @@ figcaption{padding:16px 2px 10px}figcaption p{font-size:16px;color:var(--m);max-
 .jt .n{font-size:clamp(30px,3.6vw,52px)}
 @media(max-width:760px){.jt{grid-template-columns:1fr}}
 </style>
-<section class="li rc" style="background:#c4c6c9"><div class="w"><h2>1281.5&nbsp;mm of reach</h2><p class="sub" style="margin-top:18px">Five of the six joints turn a full 360° each way. The elbow turns 160° each way.</p></div>
+<section class="li rc" style="background:#c4c6c9"><div class="w"><h2>1281.5&nbsp;mm of reach</h2><p class="sub" style="margin-top:18px">Valente 12, shown here. Valente 5 reaches 912&nbsp;mm for tighter cells.</p></div>
 <img src="img/reach.webp" alt="Side view of the arm stretched forward on a light background" loading="lazy">
-<div class="w"><div class="jt"><div><div class="n">120°/s</div>Joints 1 to 3</div><div><div class="n">180°/s</div>Joints 4 to 6</div><div><div class="n">3 m/s</div>Rated tool speed. Highest in our real-arm tests so far: 0.56&nbsp;m/s.</div></div></div></section>
+<div class="w"><div class="jt"><div><div class="n">220°/s</div>Joints 3 to 6. On Valente 5, all six joints.</div><div><div class="n">140°/s</div>Joints 1 and 2 on Valente 12</div><div><div class="n">3 m/s</div>Rated tool speed. Highest in our real-arm tests so far: 0.56&nbsp;m/s.</div></div></div></section>
 
 <style>
 .cmp{width:100%;border-collapse:collapse;font-size:clamp(17px,2vw,27px)}
@@ -106,11 +128,25 @@ figcaption{padding:16px 2px 10px}figcaption p{font-size:16px;color:var(--m);max-
 <section class="s"><div class="w">
 <div class="hd"><h2>No control cabinet</h2><p class="sub">The motor drives sit inside the joints. Valente runs from a PC and a 48&nbsp;V supply, so there is no controller box to lift, wire or find floor space for.</p></div>
 <table class="cmp"><thead><tr><th>Arm</th><th>Payload</th><th>Reach</th><th>Control box</th></tr></thead><tbody>
-<tr class="v"><td>Valente</td><td>12 kg</td><td>1281.5 mm</td><td>None</td></tr>
+<tr class="v"><td>Valente 5</td><td>5 kg</td><td>912 mm</td><td>None</td></tr>
+<tr><td>UR5e</td><td>5 kg</td><td>850 mm</td><td>12 kg</td></tr>
+<tr class="v"><td>Valente 12</td><td>12 kg</td><td>1281.5 mm</td><td>None</td></tr>
 <tr><td>UR10e</td><td>12.5 kg</td><td>1300 mm</td><td>12 kg</td></tr>
 <tr><td>FANUC CRX-10iA</td><td>10 kg</td><td>1249 mm</td><td>20 kg</td></tr>
 <tr><td>OMRON TM12</td><td>12 kg</td><td>1300 mm</td><td>13.8 kg</td></tr></tbody></table>
 <p class="sub" style="font-size:14px;margin-top:20px">Rated values from each maker's published data, December 2026. Product names belong to their owners.</p>
+</div></section>
+
+<style>
+.bus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.bus>div{background:var(--g2);border-radius:8px;padding:clamp(22px,2.6vw,36px)}.bus h3{font-size:clamp(26px,2.8vw,40px)}.bus p{margin-top:12px;color:var(--m)}.bus b{display:block;margin-top:18px;font-weight:600}
+.line{width:100%;height:auto;margin-bottom:34px}.line text{font:600 17px Archivo,Arial,sans-serif;fill:#f4f5f6}
+.line .p{display:none}@media(max-width:860px){.bus{grid-template-columns:minmax(0,1fr)}}@media(max-width:620px){.line .d{display:none}.line .p{display:block}}
+</style>
+<section class="s" id="connect" style="padding-top:0"><div class="w">
+<div class="hd"><h2>CAN, EtherCAT or RS-485</h2><p class="sub">Both models come with the bus your controller speaks. One cable runs from joint to joint, so there is a single data line and a 48&nbsp;V supply to connect.</p></div>
+<svg class="line" viewBox="0 0 1240 150" role="img" aria-label="A controller connected by one bus cable to joints one to six"><g class="d"><path d="M190 75H1200" stroke="#ff7a0a" stroke-width="5"/><rect x="2" y="30" width="188" height="90" rx="8" fill="#f4f5f6"/><text x="96" y="81" text-anchor="middle" style="fill:#16181b">PC or controller</text><g id="nd"></g></g><g class="p"><path d="M330 75H1220" stroke="#ff7a0a" stroke-width="9"/><rect x="2" y="10" width="330" height="130" rx="14" fill="#f4f5f6"/><text x="167" y="89" text-anchor="middle" style="fill:#16181b;font-size:40px">Controller</text><g id="np"></g></g></svg>
+<div class="bus"><div><h3>CAN</h3><p>CANopen with the CiA&nbsp;402 drive profile. The version in our own test arm.</p><b>Best with Valente Studio, our SDK and ROS&nbsp;2</b></div><div><h3>EtherCAT</h3><p>EtherCAT in and out on every joint, for PLCs and motion controllers that need short, fixed cycle times.</p><b>Best for real-time machine control</b></div><div><h3>RS-485</h3><p>A two-wire serial line, in and out on the joints, for compact controllers and simple wiring.</p><b>Best for embedded projects</b></div></div>
+<p class="sub" style="margin-top:24px">Choose the connection when you order, because it is built into the joints. Our software runs the CAN version today. For EtherCAT or RS-485, tell us your controller and we will plan the setup with you.</p>
 </div></section>
 
 <style>
@@ -120,10 +156,10 @@ figcaption{padding:16px 2px 10px}figcaption p{font-size:16px;color:var(--m);max-
 @media(max-width:860px){.ac,.three{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="s li" id="accuracy"><div class="w">
-<h2 style="max-width:19ch;margin-bottom:clamp(36px,5vw,64px)">Measured on the real arm, over 209 cycles</h2>
+<h2 style="max-width:21ch;margin-bottom:clamp(36px,5vw,64px)">Measured on a real Valente&nbsp;12, over 209 cycles</h2>
 <div class="ac"><div><div class="n">0.4<span class="u" style="font-size:.36em">mm</span></div><p>Average distance from the planned path while moving.</p></div>
 <div><svg id="ch" role="img" aria-label="Path error during the first 22 seconds of cycle 100, mostly below 0.5 mm with peaks near 1 mm"></svg><p class="sub" style="font-size:15px;margin-top:12px">Distance of the tool from its planned path, first 22 seconds of cycle 100.</p></div></div>
-<div class="three"><div><h3>A 93-minute run</h3><p class="sub">2 December 2026, at 25% program speed, measured with the joint encoders.</p></div><div><h3>1.18 million samples</h3><p class="sub">Position, speed and torque of all six joints, recorded on the real arm.</p></div><div><h3>±0.1 mm repeatability</h3><p class="sub">Rated value. The software has an ISO&nbsp;9283 repeatability measurement built in.</p></div></div>
+<div class="three"><div><h3>A 93-minute run</h3><p class="sub">2 December 2026, at 25% program speed, measured with the joint encoders.</p></div><div><h3>1.18 million samples</h3><p class="sub">Position, speed and torque of all six joints, recorded on the real arm.</p></div><div><h3>Repeatability check</h3><p class="sub">The software has an ISO&nbsp;9283 repeatability measurement built in.</p></div></div>
 </div></section>
 
 <style>
@@ -157,16 +193,14 @@ r.<i>move_pose</i>(xyz, rpy, linear=True)</pre></div>
 @media(max-width:860px){.sf{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="s" style="background:var(--o);color:#16181b"><div class="w"><h2 style="max-width:18ch">It feels contact, gives way and finds another path</h2>
-<div class="sf"><div><h3>Collision detection</h3><p>The arm learns the torque of a clean run. When any of the six joints feels more, it stops and holds position.</p></div><div><h3>Compliance</h3><p>Push it and it gives. Stiffness is set per joint or per tool direction, from firm to soft, using motor torque and no force sensor.</p></div><div><h3>Live planning</h3><p>Import the CAD of your cell. The planner checks every move against it 100 times a second and goes around what blocks the way.</p></div></div>
+<div class="sf"><div><h3>Collision detection</h3><p>Valente learns the torque of a clean run. When any of the six joints feels more, it stops and holds position.</p></div><div><h3>Compliance</h3><p>Push it and it gives. Stiffness is set per joint or per tool direction, from firm to soft, using motor torque and no force sensor.</p></div><div><h3>Live planning</h3><p>Import the CAD of your cell. The planner checks every move against it 100 times a second and goes around what blocks the way.</p></div></div>
 <p style="font-size:15px;margin-top:36px">Every robot cell needs its own risk assessment before people work beside it.</p></div></section>
 
 <style>
-.sp{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px 6vw;align-items:start}
-.sp>img{width:100%;border-radius:8px;aspect-ratio:15/17;object-fit:cover;position:sticky;top:92px}
-dl{margin:32px 0 0}dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;padding:14px 0;border-top:1px solid #42474e}dt{color:var(--m)}dd{margin:0;font-weight:500}
-@media(max-width:860px){.sp{grid-template-columns:minmax(0,1fr)}.sp>img{position:static}}
+.st{width:100%;border-collapse:collapse;margin-top:clamp(32px,4vw,56px)}.st th{text-align:left;font-stretch:118%;font-weight:600;font-size:clamp(20px,2.4vw,32px);padding:0 16px 18px 0}.st td{padding:14px 16px 14px 0;border-top:1px solid #42474e;font-weight:500;vertical-align:top}.st td:first-child{color:var(--m);font-weight:400;width:30%}.st td[colspan]{color:var(--w)}
+@media(max-width:600px){.st td{font-size:14px;padding-right:10px}.st th{font-size:18px}}
 </style>
-<section class="s" id="specs"><div class="w sp"><img src="img/stand.webp" alt="Valente standing upright, front view" loading="lazy"><div><h2>Specifications</h2><dl id="dl"></dl><p class="sub" style="font-size:14px;margin-top:20px">Rated values unless marked as tested. Subject to change.</p></div></div></section>
+<section class="s" id="specs"><div class="w"><h2>Specifications</h2><table class="st"><thead><tr><th></th><th>Valente 5</th><th>Valente 12</th></tr></thead><tbody id="dl"></tbody></table><p class="sub" style="font-size:14px;margin-top:20px">Rated values. Subject to change.</p></div></section>
 
 <style>
 .ct{position:relative;background:#22252a;overflow:hidden}.ct .w{position:relative;padding-block:clamp(90px,13vw,200px)}
@@ -175,8 +209,9 @@ footer{padding-block:32px}footer .w{display:flex;flex-wrap:wrap;gap:10px 28px;al
 @media(max-width:760px){.ct>img{width:100%;opacity:.35}}
 </style>
 <section class="ct" id="contact"><img src="img/flange.webp" alt="" loading="lazy"><div class="w"><h2 style="font-size:clamp(44px,7vw,104px);max-width:9ch">See it move your part</h2><p style="margin:22px 0 30px;font-size:19px;max-width:38ch">Tell us the part, its weight and the cycle time you need. We will show you the arm doing it.</p><p id="how" style="font-weight:600">Contact details are being added.</p></div></section>
-<footer><div class="w"><span class="lg" style="color:var(--w)"><img src="img/valente-mark.svg" alt="">Valente</span><span>Model 14R-12P-CAN</span><span>Images are computer renderings of the arm’s CAD model.</span><a href="#top">Back to top</a></div></footer>
+<footer><div class="w"><span class="lg" style="color:var(--w)"><img src="img/valente-mark.svg" alt="">Valente</span><span>Valente 12 with CAN: model 14R-12P-CAN</span><span>Images are computer renderings of the arm’s CAD model.</span><a href="#top">Back to top</a></div></footer>
 
 <script src="main.js"></script>
+<script src="viewer.js"></script>
 </body>
 </html>
