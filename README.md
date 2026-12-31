@@ -7,6 +7,7 @@ One-page product site for the Valente robot arms, Valente 5 and Valente 12. Plai
 - `viewer.js`: live 3D view (model switch, joint sliders, dimensions)
 - `demos.js`: live demos of collision detection, compliance and path planning
 - `models/`: outer surfaces of both arms, simplified for the browser
+- `models/hand.js`: hand for the collision demo, made from the WebXR Input Profiles generic hand (MIT licence)
 - `vendor/`: three.js (MIT licence)
 - `img/`: renderings, app screenshots and logo
 - `fonts/`: Archivo and JetBrains Mono (SIL Open Font License)

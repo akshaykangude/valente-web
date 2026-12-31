@@ -16,18 +16,18 @@ const sample=(Q,s)=>{const f=clamp(s*30,0,Q.length-1),i=Math.floor(f),j=Math.min
 const V=(...a)=>new T.Vector3(...a),W=p=>V(p[0],p[2],-p[1]);
 
 function props(){
- const P=o=>new T.MeshPhysicalMaterial(o),glove=P({color:'#e58a00',roughness:.72}),palm=P({color:'#33383d',roughness:.85}),sleeve=P({color:'#4d6a86',roughness:.9});
- hand=new T.Group();const cap=(a,b,r,m)=>{const A=V(...a),d=V(...b).sub(A),c=new T.Mesh(new T.CapsuleGeometry(r,d.length(),8,20),m);c.position.copy(A).addScaledVector(d,.5);c.quaternion.setFromUnitVectors(V(0,1,0),d.normalize());c.castShadow=c.receiveShadow=true;hand.add(c)};
- const ball=(s,p,m)=>{const b=new T.Mesh(new T.SphereGeometry(1,40,28),m);b.scale.set(...s);b.position.set(...p);b.castShadow=true;hand.add(b)};ball([.019,.052,.047],[.019,0,0],glove);ball([.012,.043,.039],[.0125,0,0],palm);
- [[-.034,.050,.040,.0092],[-.0115,.056,.047,.0098],[.0115,.054,.044,.0098],[.034,.046,.034,.0085]].forEach(([z,y,l,r])=>{const s=z*.18;cap([.019,.028,z*.9],[.018,y,z],r,glove);cap([.018,y,z],[.0135,y+l*.62,z+s*.6],r*.97,glove);cap([.0135,y+l*.62,z+s*.6],[.008,y+l,z+s],r*.92,glove)});
- cap([.022,-.022,-.030],[.016,.004,-.058],.0118,glove);cap([.016,.004,-.058],[.009,.032,-.068],.0104,glove);cap([.024,-.030,0],[.046,-.062,0],.029,glove);cap([.044,-.060,0],[.066,-.080,0],.0335,palm);cap([.075,-.086,0],[.40,-.235,0],.040,sleeve);cap([.40,-.235,0],[1.5,-.62,0],.050,sleeve);hand.scale.setScalar(1.12);
+ const P=o=>new T.MeshPhysicalMaterial(o),H=window.VALENTE_HAND,by=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0)).buffer;
+ hand=new T.Group();const part=(d,m)=>{const g=new T.BufferGeometry(),q=new Int16Array(by(d.p)),p=new Float32Array(q.length);for(let i=0;i<q.length;i++)p[i]=q[i]/32767*d.s;g.setAttribute('position',new T.BufferAttribute(p,3));
+  if(d.c){const c=new Uint8Array(by(d.c)),f=new Float32Array(c.length);for(let i=0;i<c.length;i++)f[i]=(c[i]/255)**2.2;g.setAttribute('color',new T.BufferAttribute(f,3))}
+  g.setIndex(new T.BufferAttribute(new Uint16Array(by(d.i)),1));g.computeVertexNormals();const o=new T.Mesh(g,m);o.castShadow=o.receiveShadow=true;hand.add(o)};
+ part(H.skin,P({vertexColors:true,roughness:.52,sheen:.35,sheenColor:'#ff8a6a',sheenRoughness:.5}));part(H.nail,P({color:'#e3b3a2',roughness:.28,clearcoat:.4}));part(H.sleeve,P({color:'#22344a',roughness:.95,side:T.DoubleSide}));
  arrow=new T.Group();const am=new T.MeshStandardMaterial({color:'#ff7a0a',emissive:'#b34a00',emissiveIntensity:.6,roughness:.5});arrow.shaft=new T.Mesh(new T.CylinderGeometry(.013,.013,1,24),am);arrow.head=new T.Mesh(new T.ConeGeometry(.034,.08,32),am);arrow.shaft.rotation.z=arrow.head.rotation.z=Math.PI/2;arrow.add(arrow.shaft,arrow.head);
  const b=D.planning.box,h=b.center[2]+b.size[2]/2;crate=new T.Mesh(new T.BoxGeometry(b.size[0],h,b.size[1]),P({color:'#c9873f',roughness:.8}));crate.home=V(b.center[0],h/2,-b.center[1]);crate.castShadow=crate.receiveShadow=true;
  const tube=(p,c)=>new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(p.map(W)),120,.006,10),new T.MeshBasicMaterial({color:c,toneMapped:false}));lineA=tube(D.planning.direct,'#ff3020');lineB=tube(D.planning.detour,'#2fd36b');lineB.n=lineB.geometry.index.count;
  scene.add(hand,arrow,crate,lineA,lineB)}
 
-function putHand(k){const now=R.js.map(g=>g.rotation.clone());setQ(D.collision.q[D.collision.hand]);R.root.updateWorldMatrix(true,true);const a=R.links[3].localToWorld(V(0,.0165,.40)),rad=V(a.x,0,a.z).normalize(),mv=V(-rad.z,0,rad.x),out=1-k;
- hand.position.copy(a).addScaledVector(mv,.047+out*.55).add(V(0,-out*.22,0));hand.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(mv.clone(),V(0,1,0),V().crossVectors(mv,V(0,1,0))));hand.visible=k>.002;R.js.forEach((g,i)=>g.rotation.copy(now[i]))}
+const HX=.031;function putHand(k){const now=R.js.map(g=>g.rotation.clone());setQ(D.collision.q[D.collision.hand]);R.root.updateWorldMatrix(true,true);const a=R.links[3].localToWorld(V(0,.0165,.40)),rad=V(a.x,0,a.z).normalize(),mv=V(-rad.z,0,rad.x),out=1-k;
+ hand.position.copy(a).addScaledVector(mv,HX+out*.55).add(V(0,-out*.22,0));hand.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(mv.clone(),V(0,1,0),V().crossVectors(mv,V(0,1,0))));hand.visible=k>.002;R.js.forEach((g,i)=>g.rotation.copy(now[i]))}
 
 // each returns [status word, light colour]
 const DRAW={
@@ -52,7 +52,7 @@ function play(on){playing=on;$('#dpl').textContent=on?'Pause':'Play'}
 function frame(n){requestAnimationFrame(frame);const dt=Math.min(.05,(n-last)/1000);last=n;if(!seen||!playing)return;t+=dt;if(t>MODES[mode].end)t=0;paint()}
 
 async function start(){try{
- await K.lib('models/demos.js');T=window.THREE;D=window.VALENTE_DEMOS;
+ await K.lib('models/demos.js','models/hand.js');T=window.THREE;D=window.VALENTE_DEMOS;
  ren=new T.WebGLRenderer({canvas:$('#dgl'),antialias:true,alpha:true});ren.setPixelRatio(Math.min(2,devicePixelRatio));ren.toneMapping=T.ACESFilmicToneMapping;ren.toneMappingExposure=1.15;ren.shadowMap.enabled=true;ren.shadowMap.type=T.PCFSoftShadowMap;
  scene=new T.Scene();scene.environment=K.studio(ren);cam=new T.PerspectiveCamera(32,1,.05,30);mats=K.materials();R=K.build('valente-12',mats);scene.add(R.root);
  const key=new T.SpotLight('#fff8ee',44,0,.62,.7,2);key.position.set(1.2,4.4,2.4);key.target.position.set(.2,.3,0);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.camera.near=1.5;key.shadow.camera.far=8;key.shadow.bias=-.0003;key.shadow.normalBias=.002;key.shadow.radius=4;scene.add(key,key.target);
